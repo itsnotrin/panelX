@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Helvetica Neue", "Arial Narrow", system-ui, -apple-system, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-zinc-200 antialiased;
+    background-image:
+      radial-gradient(60rem 60rem at 80% -10%, rgba(255, 43, 209, 0.08), transparent 60%),
+      radial-gradient(50rem 50rem at -10% 10%, rgba(182, 255, 60, 0.07), transparent 55%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-acid text-ink-950;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-none border px-5 py-2.5 text-sm font-bold uppercase tracking-widest transition-all disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-acid {
+    @apply border-acid bg-acid text-ink-950 hover:shadow-glow hover:brightness-110;
+  }
+  .btn-flux {
+    @apply border-flux bg-flux text-white hover:shadow-flux hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border-ink-600 bg-transparent text-zinc-200 hover:border-acid hover:text-acid;
+  }
+
+  .card {
+    @apply border border-ink-700 bg-ink-900/70 backdrop-blur;
+  }
+
+  .input {
+    @apply w-full rounded-none border border-ink-600 bg-ink-850 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-600 focus:border-acid;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-widest text-zinc-500;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 border border-ink-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest;
+  }
+}
